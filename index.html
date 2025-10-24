@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colours O. — Web Developer</title>
+  <meta name="description" content="Colours O. — Web Developer | Python & Frontend" />
+
+  <!-- Basic styling (self-contained) -->
+  <style>
+    :root{
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0f4c81; /* Maastricht-like blue */
+      --accent-2: #1372b8;
+      --glass: rgba(15,76,129,0.06);
+      --radius: 16px;
+      --maxw: 980px;
+      color-scheme: light;
+    }
+    [data-theme="dark"]{
+      --bg:#071427;
+      --card:#0b1722;
+      --muted:#9aa7b6;
+      --accent:#5fb3ff;
+      --accent-2:#38a3ff;
+      --glass: rgba(255,255,255,0.03);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:32px 16px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      font-size:18px;box-shadow:0 6px 18px rgba(17,24,39,0.08);
+    }
+    .brand h1{margin:0;font-size:16px;line-height:1}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-links{display:flex;gap:12px}
+    .nav-links a{
+      text-decoration:none;padding:8px 12px;border-radius:10px;color:inherit;font-size:14px;
+    }
+    .nav-links a:hover{background:var(--glass)}
+
+    .theme-toggle, .menu-toggle{
+      background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer;
+      color:inherit;font-size:16px;
+    }
+
+    /* Layout */
+    main{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 6px 18px rgba(17,24,39,0.06);
+      border:1px solid rgba(15,76,129,0.03);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .hero-left{flex:1;min-width:260px}
+    .hero-title{font-size:26px;margin:0 0 8px 0}
+    .hero-sub{margin:0;color:var(--muted)}
+    .cta{
+      margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;
+    }
+    .btn{
+      padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid var(--glass)}
+
+    .avatar{
+      width:140px;height:140px;border-radius:12px;background:var(--glass);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+      font-size:28px;
+    }
+
+    /* Two-column sections */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media (max-width:880px){
+      .grid-2{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .avatar{width:120px;height:120px}
+    }
+
+    /* Skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .skill{padding:8px 10px;border-radius:999px;background:var(--glass);font-size:13px}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(0,0,0,0.01),transparent)}
+    .project h4{margin:0 0 6px 0}
+    .project p{margin:0;color:var(--muted);font-size:13px}
+    .proj-tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:var(--glass)}
+
+    @media (max-width:720px){
+      .projects{grid-template-columns:1fr}
+    }
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+    .contact-form input, .contact-form textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;
+      font-size:14px;margin-bottom:10px;color:inherit;
+    }
+    .contact-info{padding:14px;border-radius:12px;background:var(--glass);font-size:14px}
+    @media (max-width:900px){
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* small helper */
+    .muted{color:var(--muted)}
+    a.inline{color:var(--accent);text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">EM</div>
+        <div>
+          <h1>Elvis Miracle-Colours</h1>
+          <p>Web Developer · CS Student</p>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-links" aria-hidden="false">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="card hero" id="home" aria-labelledby="hero-heading">
+        <div class="hero-left">
+          <h2 class="hero-title" id="hero-heading">Hi — I'm Colours. I build simple, fast websites.</h2>
+          <p class="hero-sub">Computer Science student focused on front-end and Python. I craft responsive UI and clean code for real-world projects.</p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="skills" aria-hidden="false">
+              <div class="skill">HTML</div>
+              <div class="skill">CSS</div>
+              <div class="skill">JavaScript</div>
+              <div class="skill">Python</div>
+              <div class="skill">Git</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:center;min-width:140px">
+          <!-- Optional avatar: replace with <img> if you want -->
+          <div class="avatar" id="avatar">EM</div>
+        </div>
+      </section>
+
+      <!-- ABOUT + QUICK INFO -->
+      <section class="grid-2">
+        <div class="card" id="about">
+          <h3>About me</h3>
+          <p class="muted">I’m a computer science student building front-end projects and small web apps. I enjoy turning design ideas into working interfaces and learning backend basics with Python. I’m available for internships, freelance small projects, and collaboration.</p>
+
+          <h4 style="margin-top:14px">Current focus</h4>
+          <p class="muted">Responsive UI, accessibility basics, and lightweight performance-first pages.</p>
+
+          <h4 style="margin-top:14px">Experience & education</h4>
+          <p class="muted">Working on personal projects and school assignments. <strong>Courses:</strong> Web dev, Data Structures, Physics, Math.</p>
+        </div>
+
+        <div class="card">
+          <h4>Quick facts</h4>
+          <ul style="margin:10px 0 0 18px;color:var(--muted)">
+            <li>Location: Nigeria</li>
+            <li>Availability: Part-time (2-4 hrs/day)</li>
+            <li>Contact: <a class="inline" href="mailto:coloursmunachi@gmail.com">coloursmunachi@gmail.com</a></li>
+            <li>GitHub: <a class="inline" href="https://github.com/yourusername" target="_blank" rel="noopener">Miracle-Colours</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="card" id="projects">
+        <h3>Selected projects</h3>
+        <p class="muted">Short descriptions + tech stack. Click to view code or demo.</p>
+
+        <div class="projects" style="margin-top:12px">
+          <article class="project">
+            <h4>Personal Portfolio</h4>
+            <p>Responsive single-page portfolio built with HTML, CSS & vanilla JS. Clean animations & mobile friendly.</p>
+            <div class="proj-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div style="margin-top:10px">
+              <a href="https://github.com/yourusername/portfolio" target="_blank" class="inline">View code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h4>Task Manager (Flask)</h4>
+            <p>Small CRUD web app using Flask and SQLite. Authentication and CRUD for tasks.</p>
+            <div class="proj-tags">
+              <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span>
+            </div>
+            <div style="margin-top:10px">
+              <a href="https://github.com/yourusername/task-manager" target="_blank" class="inline">View code</a>
+            </div>
+          </article>
+
+          <!-- add more projects by copying a project block -->
+          <article class="project">
+            <h4>Weather Widget</h4>
+            <p>Small JS widget for showing weather using a free API. Lightweight and embeddable.</p>
+            <div class="proj-tags">
+              <span class="tag">JS</span><span class="tag">API</span>
+            </div>
+            <div style="margin-top:10px">
+              <a href="#" class="inline">Live demo</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h4>School Lab Tools</h4>
+            <p>Collection of small simulation pages for physics assignments.</p>
+            <div class="proj-tags">
+              <span class="tag">HTML</span><span class="tag">Canvas</span>
+            </div>
+            <div style="margin-top:10px">
+              <a href="#" class="inline">See project</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="card" id="contact">
+        <h3>Contact</h3>
+        <div class="contact-grid" style="margin-top:12px">
+          <form class="contact-form" onsubmit="event.preventDefault(); sendContact();" aria-label="Contact form">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <input type="text" id="subject" placeholder="Subject" />
+            <textarea id="message" rows="5" placeholder="Message" required></textarea>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
+
+          <aside class="contact-info" aria-hidden="false">
+            <h4>Other ways to reach me</h4>
+            <p class="muted">Email: <a class="inline" href="mailto:coloursmunachi@gmail.com">coloursmunachi@gmail.com</a></p>
+            <p class="muted">GitHub: <a class="inline" href="https://github.com/yourusername" target="_blank">Miracle-Colours</a></p>
+            <p class="muted">LinkedIn: <a class="inline" href="https://linkedin.com/in/yourprofile" target="_blank">Colours Elvis</a></p>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div class="muted">Made with ❤️ • Colours E. • <span id="year"></span></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Minimal JS for theme toggle & form handling -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (persists in localStorage)
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if(saved === 'dark') root.setAttribute('data-theme','dark');
+
+    function updateToggleIcon(){
+      themeToggle.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+    }
+    updateToggleIcon();
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if(isDark){
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.setAttribute('data-theme','dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      updateToggleIcon();
+    });
+
+    // Simple contact handler: opens user's email client (replace with server/email API for production)
+    function sendContact(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim() || 'Contact from portfolio';
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){ alert('Please fill the required fields.'); return; }
+
+      const mailto = `mailto:youremail@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Name: '+name+'\\nEmail: '+email+'\\n\\n'+message)}`;
+      window.location.href = mailto;
+    }
+  </script>
+</body>
+</html>
